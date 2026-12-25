@@ -92,3 +92,9 @@
     transform: translateY(-1px);
     box-shadow: 0 6px 16px -4px rgba(59, 130, 246, 0.5);
 }
+
+@media (max-width: 900px) {
+    .header {
+        display: none;
+    }
+}

@@ -1,6 +1,7 @@
 .layout {
     display: flex;
     height: 100vh;
+    height: 100dvh;
     width: 100vw;
     overflow: hidden;
     background: var(--bg-color);
@@ -18,4 +19,42 @@
     flex: 1;
     padding: 1.5rem;
     overflow-y: auto;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .content {
+        padding: 1rem;
+    }
+}
+
+/* Portrait Tablet & Mobile: Player on top, channel list below */
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .main {
+        order: 1;
+        flex: 0 0 auto;
+    }
+
+    app-sidebar {
+        order: 2;
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+    }
+
+    .content {
+        padding: 0.75rem;
+        overflow-y: visible;
+    }
+}
+
+@media (max-width: 640px) {
+    .content {
+        padding: 0.5rem;
+    }
 }
