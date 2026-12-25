@@ -15,6 +15,24 @@ export class Sidebar {
   private readonly router = inject(Router);
 
   searchQuery = signal('');
+  isLightTheme = signal(false);
+
+  constructor() {
+    const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('xplayer-theme') : null;
+    const isLight = saved === 'light';
+    this.isLightTheme.set(isLight);
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+    }
+  }
+
+  toggleTheme() {
+    const next = !this.isLightTheme();
+    this.isLightTheme.set(next);
+    const theme = next ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('xplayer-theme', theme);
+  }
 
   filteredChannels = computed(() => {
     const q = this.searchQuery().toLowerCase();

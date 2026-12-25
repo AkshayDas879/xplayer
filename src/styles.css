@@ -2,6 +2,7 @@
 :root {
   --bg-color: #050505;
   --surface-color: #121212;
+  --surface-elevated: #141416;
   --primary-color: #3b82f6; /* Modern Blue */
   --accent-color: #8b5cf6; /* Modern Purple */
   --text-primary: #ffffff;
@@ -9,8 +10,25 @@
   --glass-bg: rgba(255, 255, 255, 0.05);
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-hover: rgba(255, 255, 255, 0.08);
+  --input-bg: rgba(255, 255, 255, 0.06);
   --font-family: 'Inter', system-ui, -apple-system, sans-serif;
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme='light'] {
+  --bg-color: #f4f5f7;
+  --surface-color: #ffffff;
+  --surface-elevated: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --glass-bg: rgba(0, 0, 0, 0.03);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.08);
+  --card-bg: #ffffff;
+  --card-hover: #f9fafb;
+  --input-bg: rgba(0, 0, 0, 0.05);
 }
 
 * {

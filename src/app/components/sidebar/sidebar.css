@@ -16,6 +16,14 @@
 }
 
 /* Logo */
+.logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 0.25rem;
+    flex-shrink: 0;
+}
+
 .logo {
     display: flex;
     align-items: center;
@@ -26,6 +34,23 @@
     padding-left: 0.5rem;
     color: var(--text-primary);
     flex-shrink: 0;
+}
+
+.theme-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    background: var(--card-hover);
 }
 
 .brand-logo {
