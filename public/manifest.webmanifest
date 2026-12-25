@@ -1,6 +1,6 @@
 {
-  "name": "XPlayer - Live IPTV",
-  "short_name": "XPlayer",
+  "name": "OpenAir TV - Live IPTV",
+  "short_name": "OpenAir TV",
   "description": "Premium Live IPTV Video Player",
   "start_url": "/",
   "display": "standalone",
