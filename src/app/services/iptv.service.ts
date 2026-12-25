@@ -29,8 +29,8 @@ export class IptvService {
                 const parsed = this.parseM3U(text);
                 this.channels.set(parsed);
                 this.isLoading.set(false);
-                // Auto-select the first valid channel
-                if (parsed.length > 0) {
+                // Auto-select the first valid channel only if none is selected
+                if (parsed.length > 0 && !this.selectedChannel()) {
                     this.selectedChannel.set(parsed[0]);
                 }
             },
@@ -62,13 +62,15 @@ export class IptvService {
                 const logoMatch = infoLine.match(/tvg-logo="([^"]*)"/);
                 const groupMatch = infoLine.match(/group-title="([^"]*)"/);
                 const countryMatch = infoLine.match(/tvg-country="([^"]*)"/);
+                const tvgIdCountryMatch = infoLine.match(/tvg-id="[^"]*\.(?:([a-zA-Z]{2})(?:@[^"]*)?)"/);
+                const country = (countryMatch?.[1] || tvgIdCountryMatch?.[1] || '').toUpperCase();
 
                 channels.push({
                     name: nameMatch ? nameMatch[1].trim() : 'Unknown',
                     url: url.trim(),
                     logo: logoMatch ? logoMatch[1] : '',
                     group: groupMatch ? groupMatch[1] : 'Other',
-                    country: countryMatch ? countryMatch[1] : '',
+                    country,
                 });
 
                 i++; // skip the URL line

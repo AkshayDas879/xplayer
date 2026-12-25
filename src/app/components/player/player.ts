@@ -36,8 +36,14 @@ export class Player implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit() {
-    this.iptvService.loadPlaylist();
+    if (this.iptvService.channels().length === 0 && !this.iptvService.isLoading()) {
+      this.iptvService.loadPlaylist();
+    }
     this.setupListeners();
+    const current = this.iptvService.selectedChannel();
+    if (current) {
+      this.loadChannel(current);
+    }
   }
 
   private getStreamUrl(url: string): string {

@@ -29,6 +29,37 @@
     color: var(--primary-color);
 }
 
+/* Navigation */
+.nav-links {
+    display: flex;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.nav-link {
+    flex: 1;
+    text-align: center;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-link.active {
+    color: #fff;
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
 /* Search */
 .search-box {
     display: flex;
