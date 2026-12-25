@@ -34,24 +34,28 @@
     <!-- Featured Info -->
     <div class="info">
         <span class="badge">Live IPTV</span>
-        <h1 class="title">{{ iptvService.selectedChannel()?.name || 'XPlayer Stream' }}</h1>
-        <p class="desc" *ngIf="!iptvService.selectedChannel()">
-            Loading channels from the global IPTV network...
-        </p>
-        <p class="desc" *ngIf="iptvService.selectedChannel()">
-            {{ iptvService.selectedChannel()?.group }}
-            <span *ngIf="iptvService.selectedChannel()?.country">
-                · {{ iptvService.selectedChannel()?.country }}
-            </span>
-        </p>
+        <div class="info-row">
+            <div class="info-text">
+                <h1 class="title">{{ iptvService.selectedChannel()?.name || 'XPlayer Stream' }}</h1>
+                <p class="desc" *ngIf="!iptvService.selectedChannel()">
+                    Loading channels from the global IPTV network...
+                </p>
+                <p class="desc" *ngIf="iptvService.selectedChannel()">
+                    {{ iptvService.selectedChannel()?.group }}
+                    <span *ngIf="iptvService.selectedChannel()?.country">
+                        · {{ iptvService.selectedChannel()?.country }}
+                    </span>
+                </p>
+            </div>
+            <div class="info-actions" *ngIf="iptvService.selectedChannel()">
+                <button class="btn-play" (click)="togglePlay()">
+                    {{ isPlaying() ? '⏸ Pause' : '▶ Watch Now' }}
+                </button>
+            </div>
+        </div>
         <p class="stream-error" *ngIf="streamError()">
             {{ streamError() }}
         </p>
-        <div class="info-actions" *ngIf="iptvService.selectedChannel()">
-            <button class="btn-play" (click)="togglePlay()">
-                {{ isPlaying() ? '⏸ Pause' : '▶ Watch Now' }}
-            </button>
-        </div>
     </div>
 
 </div>

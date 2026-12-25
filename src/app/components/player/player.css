@@ -84,7 +84,7 @@
     font-size: 0.95rem;
     line-height: 1.6;
     max-width: 480px;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0;
 }
 
 .stream-error {
@@ -98,9 +98,22 @@
     margin-bottom: 1.25rem;
 }
 
+.info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.info-text {
+    min-width: 0;
+    flex: 1;
+}
+
 .info-actions {
     display: flex;
     gap: 1rem;
+    flex-shrink: 0;
 }
 
 .btn-play {
