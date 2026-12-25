@@ -17,11 +17,21 @@
 
 /* Logo */
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     font-size: 1.4rem;
     font-weight: 800;
     letter-spacing: 2px;
-    padding-left: 0.75rem;
+    padding-left: 0.5rem;
     color: var(--text-primary);
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
     flex-shrink: 0;
 }
 
@@ -109,7 +119,7 @@
 .mini-spinner {
     width: 14px;
     height: 14px;
-    border: 2px solid rgba(255,255,255,0.15);
+    border: 2px solid rgba(255, 255, 255, 0.15);
     border-top-color: var(--primary-color);
     border-radius: 50%;
     animation: spin 0.75s linear infinite;
@@ -117,7 +127,9 @@
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* Channel count */
@@ -142,11 +154,13 @@
 .channel-list::-webkit-scrollbar {
     width: 4px;
 }
+
 .channel-list::-webkit-scrollbar-track {
     background: transparent;
 }
+
 .channel-list::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.12);
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 4px;
 }
 
@@ -184,7 +198,7 @@
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background: rgba(255,255,255,0.07);
+    background: rgba(255, 255, 255, 0.07);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -243,8 +257,15 @@
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
 }
 
 /* User footer */
@@ -331,7 +352,8 @@
     }
 
     .search-input {
-        font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+        font-size: 16px;
+        /* Prevents iOS Safari auto-zoom on focus */
     }
 
     .ch-name {
