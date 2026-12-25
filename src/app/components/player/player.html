@@ -24,6 +24,9 @@
                 · {{ iptvService.selectedChannel()?.country }}
             </span>
         </p>
+        <p class="stream-error" *ngIf="streamError()">
+            {{ streamError() }}
+        </p>
         <div class="info-actions" *ngIf="iptvService.selectedChannel()">
             <button class="btn-play" (click)="togglePlay()">
                 {{ isPlaying() ? '⏸ Pause' : '▶ Watch Now' }}

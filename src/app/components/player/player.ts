@@ -24,6 +24,7 @@ export class Player implements AfterViewInit, OnDestroy {
   duration = signal('00:00');
   progress = signal(0);
   isBuffering = signal(false);
+  streamError = signal<string | null>(null);
 
   constructor() {
     effect(() => {
@@ -39,10 +40,20 @@ export class Player implements AfterViewInit, OnDestroy {
     this.setupListeners();
   }
 
+  private getStreamUrl(url: string): string {
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') {
+      return url;
+    }
+    return `/api/proxy?url=${encodeURIComponent(url)}`;
+  }
+
   loadChannel(channel: Channel) {
     const video = this.videoElement.nativeElement;
+    const streamUrl = this.getStreamUrl(channel.url);
     this.isBuffering.set(true);
     this.isPlaying.set(false);
+    this.streamError.set(null);
 
     if (this.hls) {
       this.hls.destroy();
@@ -50,8 +61,21 @@ export class Player implements AfterViewInit, OnDestroy {
     }
 
     if (Hls.isSupported()) {
-      this.hls = new Hls({ autoStartLoad: true, startLevel: -1, enableWorker: true, lowLatencyMode: true });
-      this.hls.loadSource(channel.url);
+      const useProxy = streamUrl.startsWith('/api/proxy');
+      this.hls = new Hls({
+        autoStartLoad: true,
+        startLevel: -1,
+        enableWorker: true,
+        lowLatencyMode: true,
+        xhrSetup: useProxy
+          ? (xhr, url) => {
+              if (!url.startsWith('/api/proxy') && !url.startsWith(`${window.location.origin}/api/proxy`)) {
+                xhr.open('GET', this.getStreamUrl(url), true);
+              }
+            }
+          : undefined,
+      });
+      this.hls.loadSource(streamUrl);
       this.hls.attachMedia(video);
       this.hls.on(Hls.Events.MANIFEST_PARSED, () => {
         video.play().then(() => {
@@ -63,12 +87,17 @@ export class Player implements AfterViewInit, OnDestroy {
       });
       this.hls.on(Hls.Events.ERROR, (_, data) => {
         if (data.fatal) {
+          console.error('[Player] HLS fatal error:', data);
           this.isBuffering.set(false);
+          this.streamError.set('Stream unavailable or offline. Try selecting another channel.');
         }
       });
     } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = channel.url;
-      video.play().catch(() => { });
+      video.src = streamUrl;
+      video.play().catch(() => {
+        this.isBuffering.set(false);
+        this.streamError.set('Stream unavailable or offline. Try selecting another channel.');
+      });
     }
   }
 
