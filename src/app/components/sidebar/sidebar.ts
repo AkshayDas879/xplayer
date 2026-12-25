@@ -1,18 +1,16 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { IptvService, Channel } from '../../services/iptv.service';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [NgFor, NgIf, RouterLink, RouterLinkActive],
+  imports: [NgFor, NgIf],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css',
 })
 export class Sidebar {
   readonly iptvService = inject(IptvService);
-  private readonly router = inject(Router);
 
   searchQuery = signal('');
   isLightTheme = signal(false);
@@ -51,7 +49,6 @@ export class Sidebar {
 
   selectChannel(channel: Channel) {
     this.iptvService.selectChannel(channel);
-    this.router.navigate(['/player']);
   }
 
   isSelected(channel: Channel): boolean {

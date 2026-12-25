@@ -55,3 +55,105 @@
     </div>
 
 </div>
+
+<!-- Channel Browser (same design as Home) -->
+<section class="browser">
+    <div class="filters">
+        <div class="filter-field">
+            <span class="filter-icon">🔍</span>
+            <input
+                type="text"
+                placeholder="Filter by channel name..."
+                [value]="nameQuery()"
+                (input)="onNameInput($event)"
+            />
+        </div>
+
+        <div class="dropdown" (click)="$event.stopPropagation()">
+            <button type="button" class="dropdown-trigger" (click)="toggleGroupDropdown($event)">
+                <span class="dropdown-label">{{ selectedGroup() || 'All Groups' }}</span>
+                <span class="dropdown-arrow">▾</span>
+            </button>
+            <div class="dropdown-menu" *ngIf="groupOpen()">
+                <input
+                    type="text"
+                    class="dropdown-search"
+                    placeholder="Search group..."
+                    [value]="groupSearch()"
+                    (input)="onGroupSearch($event)"
+                />
+                <div class="dropdown-list">
+                    <button type="button" class="dropdown-item" [class.active]="selectedGroup() === ''" (click)="selectGroup('')">
+                        All Groups
+                    </button>
+                    <button type="button" class="dropdown-item" *ngFor="let g of filteredGroups()" [class.active]="selectedGroup() === g" (click)="selectGroup(g)">
+                        {{ g }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dropdown" (click)="$event.stopPropagation()">
+            <button type="button" class="dropdown-trigger" (click)="toggleCountryDropdown($event)">
+                <span class="dropdown-label">
+                    {{ selectedCountry() ? getFlagEmoji(selectedCountry()) + ' ' + getCountryName(selectedCountry()) : 'All Countries' }}
+                </span>
+                <span class="dropdown-arrow">▾</span>
+            </button>
+            <div class="dropdown-menu" *ngIf="countryOpen()">
+                <input
+                    type="text"
+                    class="dropdown-search"
+                    placeholder="Search country..."
+                    [value]="countrySearch()"
+                    (input)="onCountrySearch($event)"
+                />
+                <div class="dropdown-list">
+                    <button type="button" class="dropdown-item" [class.active]="selectedCountry() === ''" (click)="selectCountry('')">
+                        All Countries
+                    </button>
+                    <button type="button" class="dropdown-item" *ngFor="let c of filteredCountries()" [class.active]="selectedCountry() === c" (click)="selectCountry(c)">
+                        {{ getFlagEmoji(c) }} {{ getCountryName(c) }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-clear" *ngIf="nameQuery() || selectedGroup() || selectedCountry()" (click)="clearFilters()">
+            Clear
+        </button>
+
+        <span class="result-count" *ngIf="!iptvService.isLoading()">
+            {{ filteredChannels().length }} channels
+        </span>
+    </div>
+
+    <div class="channel-grid" *ngIf="!iptvService.isLoading()">
+        <button
+            class="channel-card"
+            *ngFor="let ch of visibleChannels(); trackBy: trackByUrl"
+            [class.active]="iptvService.selectedChannel()?.url === ch.url"
+            (click)="selectFromGrid(ch)"
+            [title]="ch.name"
+        >
+            <div class="card-thumb">
+                <img *ngIf="ch.logo" [src]="ch.logo" [alt]="ch.name" loading="lazy" (error)="onLogoError($event)" />
+                <span class="card-fallback">{{ getFlagEmoji(ch.country) || '📺' }}</span>
+                <span class="card-live">LIVE</span>
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">{{ ch.name }}</h3>
+                <p class="card-sub">
+                    {{ ch.group || 'Other' }}
+                    <span *ngIf="ch.country"> · {{ getFlagEmoji(ch.country) }} {{ ch.country }}</span>
+                </p>
+            </div>
+        </button>
+    </div>
+
+    <div class="load-more-wrap" *ngIf="visibleChannels().length < filteredChannels().length">
+        <button class="btn-load-more" (click)="loadMore()">
+            Load More ({{ filteredChannels().length - visibleChannels().length }} remaining)
+        </button>
+    </div>
+</section>

@@ -98,3 +98,41 @@ a, button {
 ::-webkit-scrollbar-thumb:hover {
   background: #444;
 }
+
+/* Shared Channel Browser */
+.browser { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.browser .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.browser .filter-field { display: flex; align-items: center; gap: 0.5rem; background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.55rem 0.85rem; flex: 1 1 220px; min-width: 180px; }
+.browser .filter-field input { background: none; border: none; outline: none; color: var(--text-primary); font-size: 0.9rem; width: 100%; font-family: var(--font-family); }
+.browser .dropdown { position: relative; min-width: 170px; }
+.browser .dropdown-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: var(--surface-elevated); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.58rem 0.85rem; font-size: 0.88rem; text-align: left; }
+.browser .dropdown-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.browser .dropdown-arrow { opacity: 0.65; flex-shrink: 0; }
+.browser .dropdown-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 220px; width: 100%; background: var(--surface-elevated); border: 1px solid var(--glass-border); border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); z-index: 30; padding: 0.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.browser .dropdown-search { width: 100%; background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 8px; padding: 0.45rem 0.65rem; color: var(--text-primary); font-size: 0.85rem; outline: none; }
+.browser .dropdown-list { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.browser .dropdown-item { width: 100%; text-align: left; padding: 0.45rem 0.6rem; border-radius: 7px; font-size: 0.84rem; color: var(--text-secondary); }
+.browser .dropdown-item:hover { background: var(--card-hover); color: var(--text-primary); }
+.browser .dropdown-item.active { background: rgba(59,130,246,0.22); color: #fff; }
+.browser .btn-clear { background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.58rem 1rem; font-size: 0.85rem; font-weight: 600; }
+.browser .result-count { margin-left: auto; font-size: 0.82rem; color: var(--text-secondary); }
+.browser .channel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 1rem; }
+.browser .channel-card { display: flex; flex-direction: column; text-align: left; background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 14px; overflow: hidden; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+.browser .channel-card:hover, .browser .channel-card.active { transform: translateY(-4px); border-color: rgba(59,130,246,0.6); background: var(--card-hover); }
+.browser .card-thumb { position: relative; height: 112px; width: 100%; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; padding: 0.75rem; }
+.browser .card-thumb img { position: relative; z-index: 1; max-width: 100%; max-height: 100%; object-fit: contain; }
+.browser .card-fallback { position: absolute; font-size: 2rem; opacity: 0.65; }
+.browser .card-live { position: absolute; top: 8px; right: 8px; z-index: 2; font-size: 0.62rem; font-weight: 800; color: #fff; background: rgba(229,9,20,0.9); padding: 0.15rem 0.4rem; border-radius: 4px; }
+.browser .card-body { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.browser .card-title { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.browser .card-sub { font-size: 0.74rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.browser .load-more-wrap { display: flex; justify-content: center; padding: 0.5rem 0 1rem; }
+.browser .btn-load-more { background: var(--input-bg); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 0.65rem 1.5rem; border-radius: 10px; font-size: 0.88rem; font-weight: 600; }
+
+@media (max-width: 640px) {
+  .browser .filter-field input, .browser .dropdown-search { font-size: 16px; }
+  .browser .dropdown { flex: 1 1 100%; width: 100%; min-width: 0; }
+  .browser .dropdown-menu { min-width: 0; width: 100%; }
+  .browser .channel-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; }
+  .browser .card-thumb { height: 92px; }
+}
