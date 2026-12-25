@@ -142,10 +142,50 @@ export class Player implements AfterViewInit, OnDestroy {
     video.muted = !video.muted;
   }
 
-  toggleFullscreen() {
-    const wrap = this.videoElement.nativeElement.closest('.player-wrap') as HTMLElement;
-    if (!document.fullscreenElement) wrap?.requestFullscreen();
-    else document.exitFullscreen();
+  async toggleFullscreen() {
+    const video = this.videoElement.nativeElement as HTMLVideoElement & {
+      webkitEnterFullscreen?: () => void;
+      webkitExitFullscreen?: () => void;
+    };
+    const wrap = video.closest('.player-wrap') as (HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    }) | null;
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+
+    const isFullscreen = !!(document.fullscreenElement || doc.webkitFullscreenElement);
+
+    if (!isFullscreen) {
+      try {
+        if (wrap?.requestFullscreen) {
+          await wrap.requestFullscreen();
+        } else if (wrap?.webkitRequestFullscreen) {
+          await wrap.webkitRequestFullscreen();
+        } else if (video.webkitEnterFullscreen) {
+          video.webkitEnterFullscreen();
+        }
+        await (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> })
+          ?.lock?.('landscape')
+          ?.catch(() => {});
+      } catch {
+        if (video.webkitEnterFullscreen) {
+          video.webkitEnterFullscreen();
+        }
+      }
+    } else {
+      try {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (doc.webkitExitFullscreen) {
+          await doc.webkitExitFullscreen();
+        }
+        (screen.orientation as ScreenOrientation & { unlock?: () => void })?.unlock?.();
+      } catch {
+        // Ignore exit errors
+      }
+    }
   }
 
   seek(event: MouseEvent) {
